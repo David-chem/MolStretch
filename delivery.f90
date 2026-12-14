@@ -1,0 +1,44 @@
+program distance_calc
+use leer
+implicit none
+character(len=20):: parametros='parameters.txt'
+character(len=20):: name_file, axe 
+integer :: selected_atom, atom_2, number_replica
+character(len=20),dimension(:), allocatable :: at_ID 
+real(kind=8),dimension(:,:), allocatable :: struc, struc_nova
+real(kind=8),dimension(:), allocatable :: d
+integer, dimension(:),allocatable :: ordered
+integer :: i, j, tot_atoms, primero, segundo
+real(kind=8) :: distance, bond_length
+
+call read_parameters(parametros, name_file, selected_atom,atom_2, axe, number_replica, bond_length)
+print*, name_file
+call read_file(name_file,tot_atoms,struc,at_ID)
+print*, "The value of the original structure is: "
+print*, tot_atoms
+do i=1,tot_atoms
+  write(*,'(A4,3f12.6)') at_ID(i),(struc(i,j),j=1,3)
+end do
+struc_nova=calc(selected_atom, struc, tot_atoms)
+
+print*, "The value is now new "
+do i=1,tot_atoms
+   write(*,'(A4,3f12.6)') at_ID(i),(struc_nova(i,j),j=1,3)
+end do
+d=dist(selected_atom, struc_nova, tot_atoms)
+
+print*, "The distance for each atom is:"
+do i=1, tot_atoms
+   write(*,'(A4,f12.6)') at_ID(i),(d(i))
+end do
+
+ordered=order(d,tot_atoms)
+
+do i=1, tot_atoms
+   write(*,*) ordered(i)
+end do
+
+deallocate(at_ID,struc)
+
+
+end program distance_calc
