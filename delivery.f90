@@ -5,10 +5,10 @@ character(len=20):: parametros='parameters.txt'
 character(len=20):: name_file, axe 
 integer :: selected_atom, atom_2, number_replica
 character(len=20),dimension(:), allocatable :: at_ID 
-real(kind=8),dimension(:,:), allocatable :: struc, struc_nova, struc_rot
+real(kind=8),dimension(:,:), allocatable :: struc, struc_nova, struc_rot, final_struct
 real(kind=8),dimension(:), allocatable :: d, bond_Length
 integer, dimension(:),allocatable :: ordered
-integer :: i, j, tot_atoms, primero, segundo
+integer ::a, i, j, tot_atoms, primero, segundo
 real(kind=8) :: distance, L_min, L_max
 
 call read_parameters(parametros, name_file, selected_atom,atom_2, axe, number_replica, L_min, L_max)
@@ -48,6 +48,13 @@ bond_Length=length(number_replica, L_min, L_max)
 
 do i=1, number_replica
     write(*,*) i, bond_Length(i)
+end do
+do i=1, number_replica
+        final_struct=new_bond(i,bond_length,struc_rot, tot_atoms, axe, atom_2)
+        write(*,*) "Replica:", i
+        do a=1,tot_atoms
+                write(*,'(A4,3f12.6)') at_ID(a),(final_struct(a,j),j=1,3)
+        end do
 end do
 deallocate(at_ID,struc, d, struc_nova, struc_rot)
 

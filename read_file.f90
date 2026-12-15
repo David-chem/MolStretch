@@ -136,4 +136,30 @@ function length(n,Lmin,LMax)
     end do
 end function length    
 
+function new_bond(n,L,struct, ta, axe, atom_2)
+        integer :: n, ta, i,j, atom_2
+        character(len=1) :: axe
+        real(kind=8), dimension(:), allocatable :: L
+        real(kind=8), dimension(:,:), allocatable :: struct
+        real(kind=8), dimension(:,:), allocatable :: new_bond
+        allocate(new_bond(ta,3))
+        do i=1,3
+                struct(atom_2,i) = 0.0
+        end do
+        if (axe == 'x' .or. axe == 'X') then
+                struct(atom_2,1) = L(n)
+        else if (axe == 'y' .or. axe == 'Y') then
+                struct(atom_2,2) = L(n)
+        else if (axe == 'z' .or. axe == 'Z')then
+                struct(atom_2,3) = L(n)
+        end if
+       
+        do i=1,ta
+                do j=1,3
+                        new_bond(i,j)=struct(i,j)
+                end do
+        end do
+end function new_bond
+
+
 END MODULE leer
