@@ -2,6 +2,6 @@
 1                   !Selected atom
 3                   !Atom 2 for the bond Probably i write the positions for the ats and select in screen if this is 0
 x                   !Selected axe (x,y or z)
-4                   !Number of replica
+3                   !Number of replica
 1.0                 !Minimun bond_length
 4.0                 !Maximun bond_length

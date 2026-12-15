@@ -2,18 +2,19 @@ MODULE leer
 implicit none
 contains
 
-subroutine read_parameters(parametros, name_file, selected_atom, atom_2, axe, number_replica, bond_length)
+subroutine read_parameters(parametros, name_file, selected_atom, atom_2, axe, number_replica, Lmin, LMax)
 character(len=20), intent(in) :: parametros
 character(len=20), intent(out) :: name_file, axe
 integer, intent(out) :: selected_atom, atom_2, number_replica
-real(kind=8), intent(out) :: bond_length
+real(kind=8), intent(out) :: Lmin, LMax
 open(unit=44, file=parametros)
  read(44,*) name_file
  read(44,*) selected_atom
  read(44,*) atom_2
  read(44,*) axe
  read(44,*) number_replica
- read(44,*) bond_length
+ read(44,*) Lmin
+ read(44,*) LMax
  close(unit=44)
 end subroutine read_parameters 
 
@@ -121,5 +122,18 @@ function rotar(selected_atom, atom_2, axe,ta, d, calc)
         end do
                 
 end function rotar
+
+function length(n,Lmin,LMax)
+    integer :: n, i
+    real(kind=8) :: Lmin, LMax, dL
+    real(kind=8), dimension(:), allocatable :: length
+    
+    allocate(length(n))
+    dL=(LMax-Lmin)/(n-1)
+    print*,dL
+    do i=1,n
+        length(i)=Lmin+(i-1)*dL
+    end do
+end function length    
 
 END MODULE leer

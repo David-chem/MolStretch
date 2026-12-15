@@ -4,9 +4,9 @@ implicit none
 character(len=20):: parametros='parameters.txt'
 character(len=20):: name_file, axe 
 integer :: selected_atom, atom_2, number_replica
-character(len=20),dimension(:), allocatable :: at_ID, Length 
+character(len=20),dimension(:), allocatable :: at_ID 
 real(kind=8),dimension(:,:), allocatable :: struc, struc_nova, struc_rot
-real(kind=8),dimension(:), allocatable :: d
+real(kind=8),dimension(:), allocatable :: d, bond_Length
 integer, dimension(:),allocatable :: ordered
 integer :: i, j, tot_atoms, primero, segundo
 real(kind=8) :: distance, L_min, L_max
@@ -44,7 +44,11 @@ do i=1,tot_atoms
     write(*,'(A4,3f12.6)') at_ID(i),(struc_rot(i,j),j=1,3)
 end do
 
-deallocate(at_ID,struc, d, struc_nova, struc_rot)
+bond_Length=length(number_replica, L_min, L_max)
 
+do i=1, number_replica
+    write(*,*) i, bond_Length(i)
+end do
+deallocate(at_ID,struc, d, struc_nova, struc_rot)
 
 end program distance_calc
