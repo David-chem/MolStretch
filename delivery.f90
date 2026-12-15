@@ -5,7 +5,7 @@ character(len=20):: parametros='parameters.txt'
 character(len=20):: name_file, axe 
 integer :: selected_atom, atom_2, number_replica
 character(len=20),dimension(:), allocatable :: at_ID 
-real(kind=8),dimension(:,:), allocatable :: struc, struc_nova
+real(kind=8),dimension(:,:), allocatable :: struc, struc_nova, struc_rot
 real(kind=8),dimension(:), allocatable :: d
 integer, dimension(:),allocatable :: ordered
 integer :: i, j, tot_atoms, primero, segundo
@@ -38,7 +38,13 @@ do i=1, tot_atoms
    write(*,*) ordered(i)
 end do
 
-deallocate(at_ID,struc)
+struc_rot=rotar(selected_atom, atom_2, axe, tot_atoms, d, struc_nova)
+
+do i=1,tot_atoms
+    write(*,'(A4,3f12.6)') at_ID(i),(struc_rot(i,j),j=1,3)
+end do
+
+deallocate(at_ID,struc, d, struc_nova, struc_rot)
 
 
 end program distance_calc

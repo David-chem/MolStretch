@@ -1,6 +1,6 @@
 'methane.xyz'
 1
-2
-y
+3
+x
 1
 1.0

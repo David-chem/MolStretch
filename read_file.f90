@@ -88,13 +88,37 @@ function order(d,ta)
       end do      
 end function order
 
-function rotar(selected_atom, atom_2, axe, bond_length)
-        character(len=1) :: axe, rotar
-        integer :: selected_atom, atom_2
-        real(kind=8) :: bond_length
+function rotar(selected_atom, atom_2, axe,ta, d, calc)
+        use math
+        character(len=1) :: axe
+        integer :: selected_atom, atom_2, ta,i ,j
+        real(kind=8) :: coseno, seno, factor
+        real(kind=8) :: u(3), v(3), k(3), p(3)
+        real(kind=8), dimension(:), allocatable :: d
+        real(kind=8), dimension(:,:), allocatable :: calc
+        real(kind=8), dimension(:,:), allocatable :: rotar
+        allocate(rotar(ta,3))
+        do j=1,3
+          v(j)=calc(atom_2,j)/d(atom_2)
+        end do
 
         if (axe == 'x') then
-        endif
+            u=[1.0,0.0,0.0]
+        else if (axe=='y') then
+            u=[0.0,1.0,0.0]
+        else if (axe =='z') then
+            u=[0.0,0.0,1.0]
+        end if
+        k=cross_product(v,u)
+        seno=sqrt(k(1)**2+k(2)**2+k(3)**2)
+        coseno=dot_product(v,u)
+        
+        factor = (1.0d0 - coseno) / seno**2
+!Equation of Rodrigues.
+        do i = 1, ta
+            p = calc(i, 1:3)
+            rotar(i, 1:3) = p * coseno + cross_product(k, p) + k * (dot_product(k, p) * factor)
+        end do
                 
 end function rotar
 
