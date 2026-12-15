@@ -4,14 +4,14 @@ implicit none
 character(len=20):: parametros='parameters.txt'
 character(len=20):: name_file, axe 
 integer :: selected_atom, atom_2, number_replica
-character(len=20),dimension(:), allocatable :: at_ID 
+character(len=20),dimension(:), allocatable :: at_ID, Length 
 real(kind=8),dimension(:,:), allocatable :: struc, struc_nova, struc_rot
 real(kind=8),dimension(:), allocatable :: d
 integer, dimension(:),allocatable :: ordered
 integer :: i, j, tot_atoms, primero, segundo
-real(kind=8) :: distance, bond_length
+real(kind=8) :: distance, L_min, L_max
 
-call read_parameters(parametros, name_file, selected_atom,atom_2, axe, number_replica, bond_length)
+call read_parameters(parametros, name_file, selected_atom,atom_2, axe, number_replica, L_min, L_max)
 print*, name_file
 call read_file(name_file,tot_atoms,struc,at_ID)
 print*, "The value of the original structure is: "
