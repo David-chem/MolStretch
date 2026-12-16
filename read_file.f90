@@ -103,24 +103,36 @@ function rotar(selected_atom, atom_2, axe,ta, d, calc)
         v(j)=calc(atom_2,j)/d(atom_2)
     end do
 
-    if (axe == 'x') then
+    if (axe == 'x' .or. axe=='X') then
         u=[1.0,0.0,0.0]
-    else if (axe=='y') then
+    else if (axe=='y'.or.axe=='Y') then
         u=[0.0,1.0,0.0]
-    else if (axe =='z') then
+    else if (axe =='z'.or.axe=='Z') then
         u=[0.0,0.0,1.0]
     end if
     k=cross_product(v,u)
     seno=sqrt(k(1)**2+k(2)**2+k(3)**2)
     coseno=dot_product(v,u)
-        
-    factor = (1.0d0 - coseno) / seno**2
+    if (seno<1.d-8) then
+            if (coseno>0) then
+                rotar=calc
+     else 
+         k(1)=u(2)
+         k(2)=u(3)
+         k(3)=u(1)
+         do i=1,ta
+             p=calc(i,:)
+             rotar(i,:)=2*dot_product(k,p)*k-p
+         end do    
+                end if
+     else
+         factor = (1.0d0 - coseno) / seno**2
 !Equation of Rodrigues.
     do i = 1, ta
         p = calc(i, 1:3)
         rotar(i, 1:3) = p * coseno + cross_product(k, p) + k * (dot_product(k, p) * factor)
     end do
-                
+    end if       
 end function rotar
 
 function length(n,Lmin,LMax)

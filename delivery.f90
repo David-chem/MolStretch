@@ -26,6 +26,7 @@ struc_nova=calc(selected_atom, struc, tot_atoms)
 
 open(unit=55,file="output.dat")
 write(55,*) tot_atoms
+write(55,*) ''
 do i=1,tot_atoms
    write(55,'(A4,3f12.6)') at_ID(i),(struc_nova(i,j),j=1,3)
 end do
@@ -54,6 +55,7 @@ end if
 struc_rot=rotar(selected_atom, atom_2, axe, tot_atoms, d, struc_nova)
 
 write(55,*) tot_atoms
+write(55,*) ''
 do i=1,tot_atoms
     write(55,'(A4,3f12.6)') at_ID(i),(struc_rot(i,j),j=1,3)
 end do
@@ -63,8 +65,8 @@ bond_Length=length(number_replica, L_min, L_max)
 
 do i=1, number_replica
     final_struct=new_bond(i,bond_length,struc_rot, tot_atoms, axe, atom_2)
-    write(55,*) "Replica number:", i
     write(55,*) tot_atoms
+    write(55,*) "Replica number:", i, '    Bond length=', bond_length(i)
     do a=1,tot_atoms
         write(55,'(A4,3f12.6)') at_ID(a),(final_struct(a,j),j=1,3)
     end do
