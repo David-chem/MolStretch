@@ -1,11 +1,16 @@
 module math
 implicit none
+
+type :: atom 
+    character(20) :: label
+    real(kind=8), dimension(3) :: coords
+end type atom
+
 contains
  
     
 function cross_product(u, v) 
-    integer :: i
-    real(kind=8), dimension(3) :: u, v
+    real(kind=8), dimension(3), intent(in) :: u, v
     real(kind=8), dimension(3) :: cross_product
 
     cross_product(1) = u(2)*v(3) - u(3)*v(2)

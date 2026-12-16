@@ -1,0 +1,8 @@
+'benzene.xyz'               !File name
+1                           !Selected atom
+7                           !Atom 2 for the bond Probably i write the positions for the ats and select in screen if this is 0 it means that the user can select the atom inside the program. It is useful for avoiding errors if you don't know which atom is bonded with the selected atom.
+x                           !Selected axis (x,y or z)
+10                          !Number of replica
+1.0                         !Minimun bond_length
+4.0                         !Maximun bond_length
+'output.xyz'                !Output file
