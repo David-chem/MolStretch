@@ -142,18 +142,40 @@ function new_bond(n,L,struct, ta, axe, atom_2)
         real(kind=8), dimension(:), allocatable :: L
         real(kind=8), dimension(:,:), allocatable :: struct
         real(kind=8), dimension(:,:), allocatable :: new_bond
+        real(kind=8) :: d
+
         allocate(new_bond(ta,3))
-        do i=1,3
-                struct(atom_2,i) = 0.0
-        end do
-        if (axe == 'x' .or. axe == 'X') then
-                struct(atom_2,1) = L(n)
-        else if (axe == 'y' .or. axe == 'Y') then
-                struct(atom_2,2) = L(n)
-        else if (axe == 'z' .or. axe == 'Z')then
-                struct(atom_2,3) = L(n)
-        end if
-       
+                
+        
+            if (axe == 'x' .or. axe == 'X') then
+                d=struct(atom_2,1)
+                do i=1, ta
+                    if (struct(i,1) >= 0.05) then
+                        write(*,*) i,struct(i,1)
+                        struct(i,1) = struct(i,1)-d+L(n)
+                        write(*,*) i,struct(i,1)
+                    end if    
+                end do
+
+            else if (axe == 'y' .or. axe == 'Y') then
+                d=struct(atom_2,2)
+                do i=1, ta
+                    if (struct(i,2) >= 0.05) then
+                        write(*,*) i,struct(i,2)
+                        struct(i,2) = struct(i,2)-d+L(n)
+                        write(*,*) i,struct(i,2)
+                    end if    
+                end do
+            else if (axe == 'z' .or. axe == 'Z')then
+                d=struct(atom_2,3)
+                do i=1, ta
+                    if (struct(i,3) >= 0.05) then
+                        write(*,*) i,struct(i,3)
+                        struct(i,3) = struct(i,3)-d+L(n)
+                        write(*,*) i,struct(i,3)
+                    end if    
+                end do
+            end if
         do i=1,ta
                 do j=1,3
                         new_bond(i,j)=struct(i,j)

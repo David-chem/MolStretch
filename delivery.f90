@@ -14,17 +14,17 @@ real(kind=8) :: distance, L_min, L_max
 call read_parameters(parametros, name_file, selected_atom,atom_2, axe, number_replica, L_min, L_max)
 print*, name_file
 call read_file(name_file,tot_atoms,struc,at_ID)
-print*, "The value of the original structure is: "
-print*, tot_atoms
-do i=1,tot_atoms
-  write(*,'(A4,3f12.6)') at_ID(i),(struc(i,j),j=1,3)
-end do
+!print*, "The value of the original structure is: "
+!print*, tot_atoms
+!do i=1,tot_atoms
+!  write(*,'(A4,3f12.6)') at_ID(i),(struc(i,j),j=1,3)
+!end do
 struc_nova=calc(selected_atom, struc, tot_atoms)
 
-print*, "The value is now new "
-do i=1,tot_atoms
-   write(*,'(A4,3f12.6)') at_ID(i),(struc_nova(i,j),j=1,3)
-end do
+!print*, "The value is now new "
+!do i=1,tot_atoms
+!   write(*,'(A4,3f12.6)') at_ID(i),(struc_nova(i,j),j=1,3)
+!end do
 d=dist(selected_atom, struc_nova, tot_atoms)
 
 print*, "The distance for each atom is:"
@@ -34,10 +34,16 @@ end do
 
 ordered=order(d,tot_atoms)
 
-do i=1, tot_atoms
-   write(*,*) ordered(i)
-end do
 
+if (atom_2==0)then
+    print*, "The 4 nearest atoms are showed in the screen:"
+    do i=2, 5
+        write(*,*) ordered(i), at_ID(ordered(i)), d(ordered(i))
+    end do
+    print*, "Please select one, but take care that it is one atow which is bonded with the selected atom."
+    print*, "In order to avoid mistakes select always the first one."
+    read(*,*) atom_2
+end if
 struc_rot=rotar(selected_atom, atom_2, axe, tot_atoms, d, struc_nova)
 
 do i=1,tot_atoms
