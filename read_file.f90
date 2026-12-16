@@ -129,8 +129,12 @@ function length(n,Lmin,LMax)
     real(kind=8), dimension(:), allocatable :: length
     
     allocate(length(n))
-    dL=(LMax-Lmin)/(n-1)
-    print*,dL
+    if (n<=1) then
+        dL=0
+    else 
+        dL=(LMax-Lmin)/(n-1)
+    end if
+    
     do i=1,n
         length(i)=Lmin+(i-1)*dL
     end do
